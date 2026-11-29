@@ -1,0 +1,71 @@
+{
+  "topic_id": "TOPIC-ID",
+  "gate1_version": "0.1",
+  "status": "provisional",
+  "rules": [
+    {
+      "rule_id": "POP-01",
+      "domain": "population",
+      "stage": "both",
+      "criterion": "Replace with approved population criterion",
+      "action_if_met": "include",
+      "action_if_uncertain": "retrieve",
+      "permitted_evidence_fields": [
+        "title",
+        "abstract",
+        "full_text"
+      ],
+      "protocol_source": "Gate 1 population criterion",
+      "notes": null
+    },
+    {
+      "rule_id": "DESIGN-01",
+      "domain": "design",
+      "stage": "both",
+      "criterion": "Exclude records clearly outside the approved design whitelist",
+      "action_if_met": "exclude",
+      "action_if_uncertain": "retrieve",
+      "permitted_evidence_fields": [
+        "title",
+        "abstract",
+        "publication_type",
+        "full_text"
+      ],
+      "protocol_source": "Gate 1 eligible designs",
+      "closed_world_domain": true,
+      "hard_exclusion": true,
+      "a2_rescue_allowed": false,
+      "eligible_values": [
+        "REPLACE_WITH_ELIGIBLE_DESIGNS"
+      ],
+      "ineligible_values": [
+        "case report",
+        "editorial",
+        "commentary"
+      ],
+      "notes": "Conflicting publication-type evidence uses article_type_conflict."
+    }
+  ],
+  "ambiguity_policy": {
+    "default_action": "retrieve",
+    "workload_may_narrow_criteria": false
+  },
+  "secondary_evidence_policy": {
+    "citation_context_types": [
+      "systematic_review",
+      "guideline",
+      "protocol",
+      "registry_record"
+    ]
+  },
+  "article_type_routing_policy": {
+    "strong_evidence_fields": [
+      "publication_type",
+      "title",
+      "registry_record"
+    ],
+    "abstract_only_requires_human_review": true,
+    "primary_trial_conflict_requires_human_review": true,
+    "sample_consensus_citation_context": true
+  }
+}

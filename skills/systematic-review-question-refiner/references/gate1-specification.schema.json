@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gate 1 systematic review specification",
+  "type": "object",
+  "required": ["topic_id", "version", "date", "status", "review_type", "framework", "primary_question", "primary_estimand", "population", "focal_concept", "outcomes", "time_windows", "eligible_designs", "report_eligibility", "analysis_units", "evidence_strata", "non_pooling_rules", "governance", "questionnaire_responses", "unresolved_items"],
+  "properties": {
+    "topic_id": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "minLength": 1},
+    "date": {"type": "string", "format": "date"},
+    "status": {"enum": ["provisional", "approved", "superseded"]},
+    "approval_statement": {"type": ["string", "null"]},
+    "review_type": {"enum": ["intervention", "exposure_etiology", "diagnostic_accuracy", "prognosis_prediction", "prevalence_incidence", "qualitative", "reporting_representation", "mixed"]},
+    "framework": {"type": "string", "minLength": 1},
+    "primary_question": {"type": "string", "minLength": 1},
+    "primary_estimand": {"type": "object", "required": ["population", "contrast_or_quantity", "outcome", "time_horizon"], "additionalProperties": true},
+    "population": {"type": "object", "required": ["definition", "mixed_population_rule"], "additionalProperties": true},
+    "focal_concept": {"type": "object", "required": ["type", "definition"], "additionalProperties": true},
+    "comparator_or_reference": {"type": ["object", "null"], "additionalProperties": true},
+    "outcomes": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["name", "role", "definition"], "additionalProperties": true}},
+    "time_windows": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["label", "definition"], "additionalProperties": true}},
+    "eligible_designs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "report_eligibility": {"type": "object", "additionalProperties": true},
+    "analysis_units": {"type": "object", "required": ["eligibility_unit", "synthesis_unit"], "additionalProperties": true},
+    "evidence_strata": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "definition"], "additionalProperties": true}},
+    "non_pooling_rules": {"type": "array", "items": {"type": "string"}},
+    "subgroups": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+    "boundaries": {"type": "object", "additionalProperties": true},
+    "governance": {"type": "object", "required": ["pi_decision_maker", "human_adjudication", "amendment_rule"], "additionalProperties": true},
+    "questionnaire_responses": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/questionResponse"}},
+    "unresolved_items": {"type": "array", "items": {"type": "object", "required": ["item", "downstream_effect"], "additionalProperties": true}}
+  },
+  "$defs": {
+    "questionResponse": {
+      "type": "object",
+      "required": ["question_id", "resolution_status"],
+      "properties": {
+        "question_id": {"type": "string"},
+        "pi_response": {},
+        "ai_interpretation": {"type": ["string", "null"]},
+        "resolution_status": {"enum": ["resolved", "unresolved", "not_applicable"]},
+        "downstream_effect": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

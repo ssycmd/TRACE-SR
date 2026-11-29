@@ -1,0 +1,6 @@
+interface:
+  display_name: "Systematic Review Question Refiner"
+  short_description: "Standardize and lock biomedical Gate 1 specifications"
+  default_prompt: "Use $systematic-review-question-refiner to refine my biomedical review question through the standardized Gate 1 questionnaire before any formal search."
+policy:
+  allow_implicit_invocation: true
