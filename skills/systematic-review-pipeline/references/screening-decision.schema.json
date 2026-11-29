@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Title and abstract screening decision",
+  "type": "object",
+  "required": ["run_id", "pass_id", "record_id", "input_record_sha256", "decision", "decision_basis", "primary_rule_id", "secondary_rule_ids", "evidence_field", "evidence_excerpt", "evidence_anchors", "rationale", "confidence", "reviewer_type", "reviewer_id", "model_name", "model_version", "prompt_version", "prompt_sha256", "rulebook_version", "rulebook_sha256", "visible_fields", "a1_output_visible", "reference_answer_state", "decision_timestamp", "verification_status"],
+  "properties": {
+    "run_id": {"type": "string", "minLength": 1},
+    "pass_id": {"enum": ["A1", "A2"]},
+    "record_id": {"type": "string", "minLength": 1},
+    "input_record_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "decision": {"enum": ["retrieve", "exclude", "citation_context", "unresolved_retrieve"]},
+    "decision_basis": {"enum": ["positive_eligibility", "explicit_exclusion", "insufficient_information", "exclusion_challenge", "secondary_source", "administrative_identity"]},
+    "primary_rule_id": {"type": ["string", "null"]},
+    "secondary_rule_ids": {"type": "array", "items": {"type": "string"}},
+    "evidence_field": {"enum": ["title", "abstract", "publication_type", "identifier", "registry_link", "multiple", "none"]},
+    "evidence_excerpt": {"type": "string", "minLength": 1},
+    "evidence_anchors": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "source_field", "quote", "relation"],
+        "properties": {
+          "rule_id": {"type": ["string", "null"]},
+          "source_field": {"enum": ["title", "abstract", "publication_type", "identifier", "registry_link"]},
+          "quote": {"type": "string", "minLength": 1},
+          "relation": {"enum": ["supports_eligibility", "supports_exclusion", "supports_context", "supports_uncertainty"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "rationale": {"type": "string", "minLength": 1},
+    "challenge_basis": {"type": ["array", "null"], "items": {"enum": ["eligible_subgroup", "alternative_terminology", "eligible_comparator", "full_text_outcome_or_timing", "companion_report", "ambiguity_requires_retrieval", "none"]}},
+    "confidence": {"enum": ["low", "moderate", "high"]},
+    "reviewer_type": {"enum": ["ai", "human", "hybrid"]},
+    "reviewer_id": {"type": "string", "minLength": 1},
+    "model_name": {"type": ["string", "null"]},
+    "model_version": {"type": ["string", "null"]},
+    "runtime_id": {"type": ["string", "null"]},
+    "prompt_version": {"type": "string", "minLength": 1},
+    "prompt_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "rulebook_version": {"type": "string", "minLength": 1},
+    "rulebook_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "visible_fields": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "a1_output_visible": {"type": "boolean"},
+    "reference_answer_state": {"enum": ["sealed", "not_available"]},
+    "decision_timestamp": {"type": "string", "minLength": 1},
+    "verification_status": {"enum": ["unverified", "human_verified", "human_overridden"]}
+  },
+  "additionalProperties": false
+}

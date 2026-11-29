@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage5 publication and supplement package1.8.0",
+  "type": "object",
+  "required": [
+    "reports",
+    "documents",
+    "supplement_reviews"
+  ],
+  "properties": {
+    "reports": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "record_id",
+          "report_id"
+        ]
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "document_id",
+          "record_id",
+          "report_id",
+          "role",
+          "path",
+          "sha256",
+          "url",
+          "expected_identity",
+          "observed_identity",
+          "identity_evidence",
+          "checked_by",
+          "checked_at",
+          "content_status"
+        ]
+      }
+    },
+    "supplement_reviews": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "report_id",
+          "main_document_id",
+          "search_checks",
+          "discovered",
+          "status"
+        ]
+      }
+    }
+  },
+  "description": "Executable semantic, coverage, file and relation checks in audit_source_package.py; schema alone is not sufficient."
+}

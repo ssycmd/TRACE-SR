@@ -1,0 +1,6 @@
+interface:
+  display_name: "Systematic Review Pipeline"
+  short_description: "Run an auditable PI-gated SRMA workflow"
+  default_prompt: "Use $systematic-review-pipeline to run or validate an SRMA workflow with standardized Gate 1 intake, auditable dual-pass screening, human adjudication, and reproducible reporting."
+policy:
+  allow_implicit_invocation: true

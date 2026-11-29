@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage 5 statistical annotation sidecar v1.0",
+  "type": "object",
+  "required": ["extraction_id", "study_id", "report_id", "outcome_id", "original_measure_label", "effect_measure", "value_origin", "scale", "adjusted", "reference_group", "treatment_group", "event_definition", "favorable_direction", "analysis_population", "time_window", "unit", "missingness", "source", "verification_status", "reviewer", "caveats"],
+  "properties": {
+    "extraction_id": {"type": "string", "minLength": 1},
+    "effect_measure": {"enum": ["OR", "RR", "HR", "RD", "MD", "SMD", "other", "unclear"]},
+    "scale": {"enum": ["ratio", "log", "original", "unclear"]},
+    "value_origin": {"enum": ["reported", "calculated", "digitized", "author_supplied"]},
+    "estimate": {"type": ["number", "null"]},
+    "ci_lower": {"type": ["number", "null"]},
+    "ci_upper": {"type": ["number", "null"]},
+    "ci_level": {"type": ["number", "null"], "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+    "adjusted": {"enum": [true, false, "unclear", "not_applicable"]},
+    "adjustment_variables": {"type": "array", "items": {"type": "string"}},
+    "analysis_ready": {"type": "boolean"},
+    "verification_status": {"enum": ["unverified", "human_verified", "human_corrected"]},
+    "source": {
+      "type": "object",
+      "required": ["path", "sha256", "location", "quote"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "location": {"type": "string", "minLength": 1},
+        "quote": {"type": "string", "minLength": 1}
+      }
+    },
+    "caveats": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

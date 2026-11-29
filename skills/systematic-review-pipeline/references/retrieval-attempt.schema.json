@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Full-text retrieval attempt",
+  "type": "object",
+  "required": [
+    "attempt_id",
+    "record_id",
+    "report_id",
+    "attempt_number",
+    "route",
+    "locator",
+    "attempted_at_utc",
+    "access_context",
+    "result",
+    "completeness",
+    "failure_class",
+    "retry_eligible",
+    "next_action",
+    "actor_type",
+    "actor_id"
+  ],
+  "properties": {
+    "attempt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "report_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attempt_number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "route": {
+      "enum": [
+        "publisher",
+        "doi_resolver",
+        "pubmed_pmc",
+        "institutional_access",
+        "repository",
+        "trial_registry",
+        "conference_source",
+        "library_service",
+        "author_contact",
+        "web_search",
+        "other"
+      ]
+    },
+    "locator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attempted_at_utc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "access_context": {
+      "enum": [
+        "public",
+        "institutional",
+        "authenticated_personal",
+        "library_mediated",
+        "unknown"
+      ]
+    },
+    "result": {
+      "enum": [
+        "retrieved",
+        "retrieved_partial",
+        "not_found",
+        "access_denied",
+        "no_full_report_exists",
+        "technical_failure",
+        "citation_only",
+        "pending_response"
+      ]
+    },
+    "http_status": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "local_file_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "local_file_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Fa-f0-9]{64}$"
+    },
+    "completeness": {
+      "enum": [
+        "complete",
+        "partial",
+        "none",
+        "unknown"
+      ]
+    },
+    "failure_class": {
+      "enum": [
+        "none",
+        "paywall",
+        "authentication",
+        "cookie_overlay",
+        "robot_block",
+        "broken_link",
+        "not_indexed",
+        "abstract_only",
+        "no_publication",
+        "timeout",
+        "network",
+        "other"
+      ]
+    },
+    "retry_eligible": {
+      "type": "boolean"
+    },
+    "next_action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor_type": {
+      "enum": [
+        "ai",
+        "human",
+        "hybrid",
+        "library"
+      ]
+    },
+    "actor_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fulltext_links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "checked_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pubmed_record_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

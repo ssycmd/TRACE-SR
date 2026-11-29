@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Report-to-study linkage",
+  "type": "object",
+  "required": ["report_id", "study_id", "link_status", "report_role", "identifiers", "linkage_evidence", "human_verification_status", "outcome_source_priority", "overlap_disposition"],
+  "properties": {
+    "report_id": {"type": "string", "minLength": 1},
+    "study_id": {"type": ["string", "null"]},
+    "link_status": {"enum": ["locked", "probable", "unresolved"]},
+    "report_role": {"enum": ["primary_report", "companion_report", "secondary_analysis", "conference_abstract", "protocol", "registry_record", "correction", "contextual_review", "other"]},
+    "identifiers": {"type": "object", "properties": {"doi": {"type": ["string", "null"]}, "pmid": {"type": ["string", "null"]}, "registry_id": {"type": ["string", "null"]}, "accession": {"type": ["string", "null"]}}, "additionalProperties": true},
+    "linkage_evidence": {"type": "array", "items": {"type": "object", "required": ["evidence_type", "value", "source_location"], "additionalProperties": true}},
+    "cohort_overlap_group": {"type": ["string", "null"]},
+    "overlap_disposition": {"enum": ["distinct", "overlap_modeled", "one_report_selected", "unresolved", "not_applicable"]},
+    "human_verification_status": {"enum": ["unverified", "human_verified", "human_overridden"]},
+    "outcome_source_priority": {"type": "array", "items": {"type": "object", "required": ["outcome_id", "rank", "reason"], "properties": {"outcome_id": {"type": "string"}, "rank": {"type": "integer", "minimum": 1}, "reason": {"type": "string"}}, "additionalProperties": true}},
+    "audit_note": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PRESS-style search peer review",
+  "type": "object",
+  "required": ["source_id", "query_sha256", "reviewer_id", "reviewed_at", "checks", "overall_status"],
+  "properties": {
+    "source_id": {"type": "string", "minLength": 1},
+    "query_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "reviewer_id": {"type": "string", "minLength": 1},
+    "reviewed_at": {"type": "string", "minLength": 1},
+    "checks": {"type": "object", "required": ["concept_translation", "controlled_vocabulary", "free_text", "boolean_and_proximity", "syntax_and_field_codes", "limits_and_filters", "not_operator", "spelling_and_acronyms", "sentinel_recall"], "additionalProperties": {"enum": ["pass", "corrected", "not_applicable"]}},
+    "comments": {"type": ["string", "null"]},
+    "overall_status": {"enum": ["human_verified", "human_corrected"]}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage 3 execution manifest",
+  "type": "object",
+  "required": ["schema_version", "run_id", "topic_id", "status", "created_at_utc", "review_mode", "reference_answer_state", "judgment_backend", "records_per_inference", "inputs", "passes", "checkpoints"],
+  "properties": {
+    "schema_version": {"type": "integer", "minimum": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "topic_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["prepared", "passes_partial", "passes_frozen", "pass_audit_passed", "human_review_registered", "reconciliation_registered", "frozen"]},
+    "created_at_utc": {"type": "string", "minLength": 1},
+    "updated_at_utc": {"type": "string", "minLength": 1},
+    "reference_answer_state": {"enum": ["sealed", "not_available"]},
+    "review_mode": {"enum": ["operational_unblinded", "benchmark_blinded"]},
+    "judgment_backend": {"const": "llm"},
+    "records_per_inference": {"const": 1},
+    "inputs": {"type": "object", "additionalProperties": {"$ref": "#/$defs/artifact"}},
+    "passes": {"type": "object", "required": ["A1", "A2"], "additionalProperties": true},
+    "checkpoints": {"type": "array", "items": {"type": "object", "required": ["name", "timestamp"], "additionalProperties": true}},
+    "pi_exceptions": {"type": "array", "items": {"type": "object", "additionalProperties": true}
+    }
+  },
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}},
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

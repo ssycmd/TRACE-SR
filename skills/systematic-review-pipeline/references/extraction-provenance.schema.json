@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Publication-first numeric extraction provenance v1.0",
+  "type": "object",
+  "required": [
+    "extraction_id",
+    "quantity",
+    "definition",
+    "selected_value",
+    "population",
+    "cohort_id",
+    "time_window",
+    "unit",
+    "source_role",
+    "publication_available",
+    "text_check",
+    "table_check",
+    "analysis_ready"
+  ],
+  "properties": {
+    "quantity": {
+      "enum": [
+        "participants",
+        "sites",
+        "baseline",
+        "events",
+        "mean",
+        "standard_deviation",
+        "effect",
+        "other"
+      ]
+    },
+    "selected_value": {
+      "type": "number"
+    },
+    "source_role": {
+      "enum": [
+        "publication_main",
+        "publication_correction",
+        "publication_supplement",
+        "registry"
+      ]
+    },
+    "publication_available": {
+      "type": "boolean"
+    },
+    "set_role": {
+      "enum": [
+        "overall",
+        "arm",
+        "subgroup"
+      ]
+    },
+    "coverage": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "component_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "composition": {
+      "enum": [
+        "reported",
+        "sum_disjoint_arms"
+      ]
+    },
+    "analysis_ready": {
+      "type": "boolean"
+    },
+    "text_check": {
+      "$ref": "#/$defs/check"
+    },
+    "table_check": {
+      "$ref": "#/$defs/check"
+    },
+    "authoritative_check": {
+      "$ref": "#/$defs/check"
+    }
+  },
+  "$defs": {
+    "check": {
+      "type": "object",
+      "required": [
+        "status",
+        "path",
+        "sha256",
+        "location",
+        "population",
+        "source_role"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "not_reported",
+            "conflicting"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Basic pairwise analysis plan v1.0",
+  "type": "object",
+  "required": [
+    "analysis_id",
+    "measure",
+    "method",
+    "inference",
+    "outcome_id",
+    "time_window",
+    "treatment",
+    "control",
+    "design",
+    "analysis_population",
+    "unit",
+    "event_direction",
+    "endpoint_or_change",
+    "run_mode",
+    "PI_approval"
+  ],
+  "properties": {
+    "measure": {
+      "enum": [
+        "OR",
+        "RR",
+        "RD",
+        "MD",
+        "SMD"
+      ]
+    },
+    "method": {
+      "enum": [
+        "FE",
+        "DL",
+        "REML"
+      ]
+    },
+    "inference": {
+      "const": "z_95"
+    },
+    "design": {
+      "const": "parallel_RCT"
+    },
+    "endpoint_or_change": {
+      "const": "endpoint"
+    },
+    "event_direction": {
+      "enum": [
+        "higher_is_better",
+        "lower_is_better"
+      ]
+    },
+    "run_mode": {
+      "enum": [
+        "production",
+        "review",
+        "simulation",
+        "synthetic_validation",
+        "published_benchmark"
+      ]
+    },
+    "PI_approval": {
+      "type": "object"
+    },
+    "provenance_audit": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ]
+    },
+    "analysis_kind": {
+      "enum": [
+        "pairwise",
+        "single_study"
+      ],
+      "default": "pairwise"
+    }
+  },
+  "additionalProperties": true
+}

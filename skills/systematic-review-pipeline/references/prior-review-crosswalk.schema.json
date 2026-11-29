@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prior-review included-study crosswalk row",
+  "type": "object",
+  "required": ["seed_review_id", "prior_review_reference_id", "citation", "identifier", "master_record_id", "crosswalk_status", "eligibility_disposition", "rationale", "human_verified"],
+  "properties": {
+    "seed_review_id": {"type": "string", "minLength": 1},
+    "prior_review_reference_id": {"type": "string", "minLength": 1},
+    "citation": {"type": "string", "minLength": 1},
+    "identifier": {"type": ["string", "null"]},
+    "master_record_id": {"type": ["string", "null"]},
+    "crosswalk_status": {"enum": ["matched", "new_candidate", "not_found", "duplicate_or_companion", "out_of_scope"]},
+    "eligibility_disposition": {"enum": ["included", "excluded", "awaiting_screening", "awaiting_full_text", "not_applicable", "unresolved"]},
+    "rationale": {"type": "string", "minLength": 1},
+    "rule_id": {"type": ["string", "null"]},
+    "pi_exception_id": {"type": ["string", "null"]},
+    "human_verified": {"type": "boolean"}
+  },
+  "additionalProperties": false
+}

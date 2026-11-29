@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Human duplicate-cluster decision",
+  "type": "object",
+  "required": ["cluster_id", "member_record_ids", "canonical_record_id", "reviewer_id", "human_verified", "decision_timestamp", "reason"],
+  "properties": {
+    "cluster_id": {"type": "string", "minLength": 1},
+    "member_record_ids": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string"}},
+    "canonical_record_id": {"type": "string", "minLength": 1},
+    "reviewer_id": {"type": "string", "minLength": 1},
+    "human_verified": {"const": true},
+    "decision_timestamp": {"type": "string", "minLength": 1},
+    "reason": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": false
+}

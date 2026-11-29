@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage 3 model inference event v1.0",
+  "type": "object",
+  "required": [
+    "schema_version", "inference_event_id", "judgment_backend",
+    "decision_origin", "pass_id", "record_id", "input_record_sha256",
+    "provider", "model_name", "model_version", "parameters",
+    "prompt_sha256", "rulebook_sha256", "model_request_sha256",
+    "model_response_sha256", "started_at_utc", "completed_at_utc",
+    "records_in_inference", "reference_answer_state",
+    "other_pass_output_visible"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "inference_event_id": {"type": "string", "minLength": 1},
+    "judgment_backend": {"const": "llm"},
+    "decision_origin": {"const": "model_output"},
+    "pass_id": {"enum": ["A1", "A2"]},
+    "record_id": {"type": "string", "minLength": 1},
+    "input_record_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "provider": {"type": "string", "minLength": 1},
+    "provider_response_id": {"type": ["string", "null"]},
+    "model_name": {"type": "string", "minLength": 1},
+    "model_version": {"type": "string", "minLength": 1},
+    "parameters": {"type": "object"},
+    "prompt_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "rulebook_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "model_request_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "model_response_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "started_at_utc": {"type": "string", "minLength": 1},
+    "completed_at_utc": {"type": "string", "minLength": 1},
+    "records_in_inference": {"const": 1},
+    "reference_answer_state": {"enum": ["sealed", "not_available"]},
+    "other_pass_output_visible": {"const": false}
+  },
+  "additionalProperties": true
+}

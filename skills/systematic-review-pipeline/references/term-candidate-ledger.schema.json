@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Search term candidate ledger row",
+  "type": "object",
+  "required": ["term_id", "block_id", "term", "term_type", "expansion_step", "source", "database_applicability", "decision", "decision_reason", "human_review_status"],
+  "properties": {
+    "term_id": {"type": "string", "minLength": 1},
+    "block_id": {"type": "string", "minLength": 1},
+    "term": {"type": "string", "minLength": 1},
+    "term_type": {"enum": ["controlled_vocabulary", "free_text", "acronym", "spelling_variant", "class_member", "sentinel_terminology", "prior_review_terminology", "other"]},
+    "vocabulary": {"type": ["string", "null"]},
+    "identifier": {"type": ["string", "null"]},
+    "expansion_step": {"enum": ["gate1_seed", "controlled_vocabulary", "acronym", "spelling_variant", "class_member", "sentinel_terminology", "prior_review_terminology", "human_peer_review"]},
+    "source": {"type": "object", "required": ["source_type", "source_id"], "properties": {"source_type": {"enum": ["gate1_questionnaire", "protocol", "mesh", "emtree", "sentinel_record", "prior_review", "peer_reviewer", "other"]}, "source_id": {"type": "string", "minLength": 1}, "source_location": {"type": ["string", "null"]}}},
+    "database_applicability": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "decision": {"enum": ["include", "reject", "defer"]},
+    "decision_reason": {"type": "string", "minLength": 1},
+    "human_review_status": {"enum": ["pending", "human_verified", "human_corrected"]},
+    "reviewer_id": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

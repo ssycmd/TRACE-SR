@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Executed search run",
+  "type": "object",
+  "required": ["run_id", "search_plan_version", "search_plan_sha256", "source_id", "database", "platform", "interface", "adapter_version", "exact_query_sha256", "executed_query", "executed_at", "result_count", "raw_export_path", "raw_export_sha256", "operator_id", "deviations", "deviation_approval"],
+  "properties": {
+    "run_id": {"type": "string", "minLength": 1},
+    "search_plan_version": {"type": "string", "minLength": 1},
+    "search_plan_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "source_id": {"type": "string", "minLength": 1},
+    "database": {"type": "string", "minLength": 1},
+    "platform": {"type": "string", "minLength": 1},
+    "interface": {"type": "string", "minLength": 1},
+    "adapter_version": {"type": "string", "minLength": 1},
+    "exact_query_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "executed_query": {"type": "string", "minLength": 1},
+    "executed_at": {"type": "string", "minLength": 1},
+    "result_count": {"type": "integer", "minimum": 0},
+    "raw_export_path": {"type": "string", "minLength": 1},
+    "raw_export_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "operator_id": {"type": "string", "minLength": 1},
+    "deviations": {"type": "array", "items": {"type": "string"}},
+    "deviation_approval": {"type": "object", "required": ["required", "approved", "reviewer_id", "timestamp"], "properties": {"required": {"type": "boolean"}, "approved": {"type": "boolean"}, "reviewer_id": {"type": ["string", "null"]}, "timestamp": {"type": ["string", "null"]}}, "additionalProperties": false}
+  },
+  "additionalProperties": false
+}

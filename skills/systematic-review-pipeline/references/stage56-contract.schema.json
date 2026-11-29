@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage5-6typed decisions and GRADE profile v1.7.1",
+  "description": "Interchange documentation; executable semantic checks are in stage56_workflow.py. Does not authenticate reviewers or validate clinical judgments.",
+  "$defs": {
+    "decision": {
+      "type": "object",
+      "required": [
+        "kind",
+        "reviewer",
+        "at",
+        "statement"
+      ],
+      "properties": {
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "analysis_plan_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "batch_acceptance",
+            "source_confirmation",
+            "calculation_authorization",
+            "gate5",
+            "gate6",
+            "additional_methods"
+          ]
+        },
+        "artifact_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "cell_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "attests_values": {
+          "type": "boolean"
+        },
+        "attests_quotes": {
+          "type": "boolean"
+        },
+        "calculation_permission": {
+          "type": "boolean"
+        },
+        "choice": {
+          "enum": [
+            "no",
+            "handoff",
+            "deferred"
+          ]
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "defer_reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "source_confirmation"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cell_ids",
+              "attests_values",
+              "attests_quotes"
+            ],
+            "properties": {
+              "attests_values": {
+                "const": true
+              },
+              "attests_quotes": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "calculation_authorization"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "analysis_plan_id",
+              "calculation_permission"
+            ],
+            "properties": {
+              "calculation_permission": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "additional_methods"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "choice"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "additional_methods"
+              },
+              "choice": {
+                "const": "handoff"
+              }
+            },
+            "required": [
+              "kind",
+              "choice"
+            ]
+          },
+          "then": {
+            "required": [
+              "methods"
+            ],
+            "properties": {
+              "methods": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "additional_methods"
+              },
+              "choice": {
+                "const": "deferred"
+              }
+            },
+            "required": [
+              "kind",
+              "choice"
+            ]
+          },
+          "then": {
+            "required": [
+              "defer_reason"
+            ]
+          }
+        }
+      ]
+    },
+    "grade_profile": {
+      "type": "object",
+      "required": [
+        "profile_id",
+        "outcome_id",
+        "population",
+        "time_window",
+        "analysis_population",
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "assessed",
+            "not_assessable"
+          ]
+        },
+        "certainty": {
+          "enum": [
+            "high",
+            "moderate",
+            "low",
+            "very low",
+            null
+          ]
+        },
+        "imprecision_basis": {
+          "type": "object",
+          "required": [
+            "timing",
+            "rationale"
+          ],
+          "properties": {
+            "timing": {
+              "enum": [
+                "prespecified",
+                "post_hoc",
+                "not_defined"
+              ]
+            }
+          }
+        },
+        "domains": {
+          "type": "object",
+          "required": [
+            "risk_of_bias",
+            "inconsistency",
+            "indirectness",
+            "imprecision",
+            "publication_bias"
+          ],
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "downgrade",
+              "rationale"
+            ],
+            "properties": {
+              "downgrade": {
+                "enum": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "effect_source": {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "run",
+                "reported",
+                "narrative"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/decision"
+    },
+    {
+      "$ref": "#/$defs/grade_profile"
+    }
+  ]
+}

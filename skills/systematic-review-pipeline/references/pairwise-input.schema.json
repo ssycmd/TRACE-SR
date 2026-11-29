@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Raw-arm pairwise input row v1.0",
+  "type": "object",
+  "required": [
+    "study_id",
+    "source_cell_ids",
+    "outcome_id",
+    "time_window",
+    "treatment",
+    "control",
+    "design",
+    "analysis_population",
+    "unit",
+    "endpoint_or_change",
+    "adjusted",
+    "data_mode",
+    "source"
+  ],
+  "properties": {
+    "study_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_cell_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_fields": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "adjusted": {
+      "const": false
+    },
+    "treatment_total": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "control_total": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "treatment_events": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "control_events": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "treatment_mean": {
+      "type": "number"
+    },
+    "control_mean": {
+      "type": "number"
+    },
+    "treatment_sd": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "control_sd": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "analysis_ready": {
+      "type": "boolean"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256",
+        "quote",
+        "location"
+      ]
+    },
+    "report_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_time_window": {
+      "type": "string",
+      "description": "Original per-trial source window; distinct from approved synthesis window."
+    }
+  },
+  "additionalProperties": true
+}

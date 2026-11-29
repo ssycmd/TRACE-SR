@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Human duplicate-pair decision",
+  "type": "object",
+  "required": ["candidate_id", "decision", "canonical_record_id", "reason", "evidence_compared", "reviewer_id", "human_verified", "decision_timestamp"],
+  "properties": {
+    "candidate_id": {"type": "string", "minLength": 1},
+    "decision": {"enum": ["confirmed_duplicate", "same_study_distinct_report", "not_duplicate", "uncertain"]},
+    "canonical_record_id": {"type": ["string", "null"]},
+    "proposed_study_id": {"type": ["string", "null"]},
+    "reason": {"type": "string", "minLength": 1},
+    "evidence_compared": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "reviewer_id": {"type": "string", "minLength": 1},
+    "human_verified": {"const": true},
+    "decision_timestamp": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prior-review citation-search run",
+  "type": "object",
+  "required": ["run_id", "plan_version", "plan_sha256", "seed_review_id", "method", "searched_at", "operator_id", "platform", "source_snapshot_path", "source_snapshot_sha256", "records_examined", "candidate_record_ids", "status"],
+  "properties": {
+    "run_id": {"type": "string", "minLength": 1},
+    "plan_version": {"type": "string", "minLength": 1},
+    "plan_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "seed_review_id": {"type": "string", "minLength": 1},
+    "method": {"enum": ["reference_list", "cited_by"]},
+    "searched_at": {"type": "string", "minLength": 1},
+    "operator_id": {"type": "string", "minLength": 1},
+    "platform": {"type": "string", "minLength": 1},
+    "source_snapshot_path": {"type": "string", "minLength": 1},
+    "source_snapshot_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "records_examined": {"type": "integer", "minimum": 0},
+    "candidate_record_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "status": {"enum": ["completed", "not_available", "pending"]},
+    "limitation": {"type": ["string", "null"]},
+    "addendum_batch_id": {"type": ["string", "null"]},
+    "deviations": {"type": "array", "items": {"type": "string"}},
+    "human_verification": {
+      "type": "object",
+      "required": ["verified", "reviewer_id", "timestamp"],
+      "properties": {
+        "verified": {"type": "boolean"},
+        "reviewer_id": {"type": ["string", "null"]},
+        "timestamp": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

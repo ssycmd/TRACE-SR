@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Candidate duplicate pair",
+  "type": "object",
+  "required": ["candidate_id", "record_id_a", "record_id_b", "match_methods", "match_score", "generated_at", "generator_version"],
+  "properties": {
+    "candidate_id": {"type": "string", "minLength": 1},
+    "record_id_a": {"type": "string", "minLength": 1},
+    "record_id_b": {"type": "string", "minLength": 1},
+    "match_methods": {"type": "array", "minItems": 1, "items": {"enum": ["doi", "pmid", "registry_id", "normalized_title_year", "fuzzy_title_year"]}},
+    "match_score": {"type": "number", "minimum": 0, "maximum": 1},
+    "generated_at": {"type": "string", "minLength": 1},
+    "generator_version": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": false
+}

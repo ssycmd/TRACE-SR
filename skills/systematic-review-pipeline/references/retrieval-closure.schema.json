@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Report retrieval closure",
+  "type": "object",
+  "required": ["record_id", "report_id", "retrieval_status", "required_routes", "closed", "closed_by_pi", "closure_timestamp_utc"],
+  "properties": {
+    "record_id": {"type": "string", "minLength": 1},
+    "report_id": {"type": "string", "minLength": 1},
+    "retrieval_status": {"enum": ["retrieved_complete", "retrieved_incomplete", "not_retrieved", "no_publication_found", "duplicate_report", "pending_PI"]},
+    "required_routes": {"type": "array", "items": {"type": "string"}},
+    "closed": {"type": "boolean"},
+    "closed_by_pi": {"type": "boolean"},
+    "pi_closure_statement": {"type": ["string", "null"]},
+    "closure_timestamp_utc": {"type": "string", "minLength": 1},
+    "e08_assigned": {"type": "boolean"},
+    "scientific_decision": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}
