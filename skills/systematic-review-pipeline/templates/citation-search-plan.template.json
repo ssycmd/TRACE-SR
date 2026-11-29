@@ -1,0 +1,27 @@
+{
+  "topic_id": "TOPIC-ID",
+  "version": "1.0",
+  "applicability": "required",
+  "not_applicable_reason": null,
+  "methods": ["reference_list", "cited_by"],
+  "seed_reviews": [
+    {
+      "seed_review_id": "SEED-001",
+      "citation": "Author. Title. Journal. Year;volume:pages. DOI",
+      "identifier": "doi:10.x/example",
+      "discovery_stage": "gate1_overlap_check",
+      "eligibility_for_seed_use": "eligible",
+      "reason": "Topically overlapping systematic review",
+      "human_verified": true
+    }
+  ],
+  "stopping_rule": "Close when every human-verified eligible seed review has completed reference-list checking and cited-by searching, all newly discovered eligible reviews have been added as versioned seeds, and every candidate has entered the master corpus and completed the frozen screening pathway.",
+  "date_limits": null,
+  "platforms": ["reference list in full report", "citation index"],
+  "human_approval": {
+    "approved": false,
+    "reviewer_id": "PI-OR-DESIGNEE",
+    "timestamp": "YYYY-MM-DDTHH:MM:SSZ",
+    "statement": "Pending approval"
+  }
+}

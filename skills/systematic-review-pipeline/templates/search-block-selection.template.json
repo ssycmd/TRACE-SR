@@ -1,0 +1,13 @@
+{
+  "topic_id": "TOPIC-ID",
+  "version": "1.0",
+  "available_blocks": ["population", "intervention", "outcome"],
+  "system_proposed_blocks": ["population", "intervention"],
+  "adjustment_requested": false,
+  "adjustment_request": null,
+  "selected_blocks": ["population", "intervention"],
+  "omitted_blocks": [{"block_id": "outcome", "reason": "Omitted from primary sensitive search after PI review to avoid outcome-reporting loss."}],
+  "strategy_mode": "single_primary",
+  "sensitivity_warning": "Adding outcome terms may improve precision but can reduce recall when outcomes are absent from titles and abstracts.",
+  "pi_approval": {"approved": true, "reviewer_id": "PI-ID", "timestamp": "YYYY-MM-DDTHH:MM:SSZ"}
+}

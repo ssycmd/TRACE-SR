@@ -1,0 +1,1 @@
+{"cluster_id":"DCL-EXAMPLE","member_record_ids":["R1","R2","R3","R4"],"canonical_record_id":"R1","reviewer_id":"HUMAN-REVIEWER","human_verified":true,"decision_timestamp":"YYYY-MM-DDTHH:MM:SSZ","reason":"All four records are the same report; R1 has the most complete metadata."}
