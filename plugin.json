@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "human-ai-srma-workflow",
+  "version": "1.8.0",
+  "description": "A PI-gated, provenance-preserving human-AI workflow for systematic reviews and meta-analyses."
+}

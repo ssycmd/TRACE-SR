@@ -1,0 +1,159 @@
+{
+  "package_name": "human-ai-srma-workflow",
+  "version": "1.8.0",
+  "release_date": "2026-11-01",
+  "package_type": "Codex plugin with two bundled Agent Skills",
+  "skills": [
+    {
+      "name": "systematic-review-question-refiner",
+      "skill_md_sha256": "da215b036a26ddf62d2c786c891ec184a58ae5595272f37ef432ed2b3586c950"
+    },
+    {
+      "name": "systematic-review-pipeline",
+      "skill_md_sha256": "d361add2eebf57babdad7c69bf143ef7ab0999e9e0f2f47d6134c248d7b38c6a"
+    }
+  ],
+  "reference_frozen_benchmark": {
+    "name": "workflow_freeze_v1_2_2026-08-14",
+    "skill_md_sha256": "592a8e4d8e31b33cf82690e35707d940586e5b3b3e117cb46ec5b20cb8cbe1ea",
+    "included_in_runtime_package": false,
+    "included_in_reproducibility_package": true
+  },
+  "runtime": {
+    "minimum_python": "3.9",
+    "python_third_party_dependencies": [],
+    "tested_python": "3.9.6",
+    "requires_human_gate_approval": true,
+    "transfers_database_credentials": false,
+    "transfers_browser_sessions": false,
+    "optional_pairwise_dependencies": {
+      "R": "validated 4.4.2",
+      "metafor": "validated 4.8.0",
+      "RStudio": "not required",
+      "auto_install": false
+    }
+  },
+  "validation": {
+    "plugin_manifest": "passed",
+    "skill_frontmatter": "passed",
+    "bundled_regression_tests": 18,
+    "synthetic_end_to_end_demo": "available in reproducibility package",
+    "citation_search_omission_audit": "included",
+    "gate1_stage2_handoff": "included",
+    "search_design_contract": "included",
+    "single_primary_search_strategy": "enforced",
+    "cluster_safe_deduplication": "included",
+    "screening_decision_schema": "1.4",
+    "default_human_review_mode": "operational_unblinded",
+    "article_type_routing_safeguard": "included",
+    "consensus_citation_context_audit": "included",
+    "risk_priority_queue": "P1/P2/P3",
+    "structurally_distinct_article_type_passes": "included",
+    "model_screening_contract": "one_record_per_inference",
+    "model_provenance_audit": "required",
+    "deterministic_adapter_terminal_judgment": "prohibited",
+    "ablation_pass_reuse": "same_frozen_A1_A2",
+    "article_type_evidence_source_coherence": "enforced",
+    "any_primary_trial_signal_conflict": "requires_human_review",
+    "reporting_toolkit_test_cases": 19,
+    "reporting_guidelines_with_bundled_item_index": [
+      "PRISMA-2020",
+      "PRISMA-S",
+      "PRISMA-ScR",
+      "PRISMA-P",
+      "PRISMA-NMA"
+    ],
+    "guidelines_requiring_source_checked_catalog": [
+      "PRISMA-DTA",
+      "PRISMA-IPD",
+      "PRISMA-Harms"
+    ],
+    "builtin_ma_engine": false,
+    "test_case_counts": {
+      "skills/systematic-review-pipeline/tests/test_advanced_analysis_handoff.py": 16,
+      "skills/systematic-review-pipeline/tests/test_citation_search.py": 0,
+      "skills/systematic-review-pipeline/tests/test_extraction_and_prisma.py": 0,
+      "skills/systematic-review-pipeline/tests/test_extraction_freeze.py": 8,
+      "skills/systematic-review-pipeline/tests/test_extraction_provenance.py": 13,
+      "skills/systematic-review-pipeline/tests/test_fulltext_transparency.py": 0,
+      "skills/systematic-review-pipeline/tests/test_human_screening_review.py": 0,
+      "skills/systematic-review-pipeline/tests/test_model_screening_provenance.py": 0,
+      "skills/systematic-review-pipeline/tests/test_pairwise.py": 15,
+      "skills/systematic-review-pipeline/tests/test_report_study_linkage.py": 0,
+      "skills/systematic-review-pipeline/tests/test_reporting_toolkit.py": 19,
+      "skills/systematic-review-pipeline/tests/test_retrieval_audit.py": 0,
+      "skills/systematic-review-pipeline/tests/test_screening_transparency.py": 0,
+      "skills/systematic-review-pipeline/tests/test_search_and_dedup.py": 0,
+      "skills/systematic-review-pipeline/tests/test_stage3_orchestrator.py": 0,
+      "skills/systematic-review-pipeline/tests/test_stage45_source_controls.py": 45,
+      "skills/systematic-review-pipeline/tests/test_stage56_workflow.py": 40,
+      "skills/systematic-review-question-refiner/tests/test_gate1_questionnaire_runner.py": 0
+    },
+    "bundled_pairwise_runner": true,
+    "external_backend": "R/metafor",
+    "pairwise_measures": [
+      "OR",
+      "RR",
+      "RD",
+      "MD",
+      "SMD"
+    ],
+    "pairwise_methods": [
+      "FE",
+      "DL",
+      "REML"
+    ],
+    "pairwise_inference": "normal-z 95% CI",
+    "numerical_validation_runs": 16,
+    "analysis_ready_empty_and_partial": "blocked from freeze",
+    "publication_first_extraction": "narrative + Table 1/outcome table, registry supplemental",
+    "participant_overall_plus_placebo": "overlap blocked",
+    "production_input_mapping": "per-number source values/quantity/arm/population checked",
+    "stage56_controller": true,
+    "ordered_workflow": [
+      "extraction",
+      "appraisal",
+      "analysis_plan",
+      "analysis_dataset",
+      "analysis_or_reason",
+      "additional_method_choice_and_handoff",
+      "GRADE",
+      "SoF",
+      "Gate5",
+      "Stage6checklist"
+    ],
+    "default_review": "batch",
+    "review_modes": [
+      "production",
+      "review",
+      "simulation"
+    ],
+    "source_confirmation_not_implied_by_batch": true,
+    "explicit_calculation_permission": true,
+    "multi_analysis_preservation": true,
+    "case006_controller_replays": 8,
+    "case006_new_clinical_validation": false,
+    "RoB2_algorithm_validation_claim": false,
+    "GRADE_automatic_scientific_grading": false,
+    "additional_method_tests": 16,
+    "advanced_analysis_execution": false,
+    "concurrent_method_choice": true,
+    "external_handoff_plan_formats": [
+      "json",
+      "md",
+      "html"
+    ],
+    "numeric_engine_unchanged_from": "1.7.1",
+    "numerical_validation_runs_this_release": 0,
+    "case006_controller_replays_this_release": 0,
+    "stage45_source_control_tests": 45,
+    "upstream_stage1_3": "byte_preserved_files_and_instruction_prefix",
+    "stage4_intentionally_changed": true,
+    "source_package_required": true,
+    "supplement_search_review_required": true,
+    "stage4_citation_context_is_tag_only": true,
+    "real_website_or_clinical_validation_this_release": false
+  },
+  "baseline_version": "1.7.1",
+  "upstream_stage1_4_protection": "UPSTREAM_V151_PROTECTION.json"
+}
