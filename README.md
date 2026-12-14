@@ -1,5 +1,15 @@
 # Human–AI SRMA Workflow v1.8.0
 
+## Citation:
+
+If you use TRACE-SR in your research, please cite our preprint:
+
+TRACE-SR: A Transparent, Reproducible, and Auditable Human-in-the-Loop Agentic Framework for Systematic Evidence Synthesis: Development and Multi-Stage Validation.
+
+MetaArXiv. 2026.
+https://doi.org/10.31222/osf.io/j9dv7_v1
+
+
 > v1.8.0 intentionally updates Stage4 and Stage5 source controls: PubMed-first retrieval, immutable candidate accounting, per-download identity links, no primary Stage4 citation_context, verbatim-reference lookup and mandatory supplement search/review. Stage1-3 are unchanged. Earlier notes about Stage1-4 preservation describe earlier releases only. See RELEASE_NOTES_v1.8.0.zh-TW.md and references/stage45-source-controls.md in the pipeline skill.
 
 > v1.7.0 integrates ordered Stage5-6 execution, batch review, independent approval dimensions, explicit production/review/simulation modes, source audit, pairwise models/forests, GRADE/SoF and checklist handoff. Stage1-4 are unchanged. See [release notes](RELEASE_NOTES_v1.7.0.zh-TW.md) and the [controller contract](skills/systematic-review-pipeline/references/stage56-workflow-contract.md).
